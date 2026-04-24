@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K+S GbR – IT-Lösungen, PC-Hardware & Netzwerk | Nentershausen</title>
+  <meta name="description" content="K+S GbR aus Nentershausen – Ihr regionaler Partner für PC & Hardware, Internet & Netzwerk sowie Virtualisierung. Individuelle IT-Lösungen für Privat und Gewerbe." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.k-s-com.de/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Blues */
+      --blue-900: #050d1a;
+      --blue-800: #091525;
+      --blue-700: #0d1f38;
+      --blue-600: #0f2d52;
+      --blue-400: #1a5a96;
+      --blue-300: #2a7bc4;
+      --blue-200: #5ba0d8;
+      --blue-100: #c8dff5;
+
+      /* Metallic silvers */
+      --steel-dark:  #8a9bb0;
+      --steel:       #aabccc;
+      --steel-light: #c8d6e2;
+      --chrome:      #dde8f0;
+      --chrome-bright: #eef4f9;
+
+      /* Accents */
+      --cyan:        #00c8ff;
+      --cyan-dim:    #007fa8;
+      --cyan-glow:   rgba(0, 200, 255, 0.12);
+
+      /* Text – light theme */
+      --text-bright: #0d1f38;
+      --text-mid:    #3a5270;
+      --text-dim:    #6a7f96;
+
+      /* Surfaces */
+      --surface:     #f5f9fd;
+      --surface-alt: #eaf0f8;
+
+      --mono: 'Share Tech Mono', monospace;
+      --body: 'Barlow', sans-serif;
+      --cond: 'Barlow Condensed', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #ffffff;
+      color: var(--text-bright);
+      font-family: var(--body);
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid rgba(0,200,255,0.2);
+      padding: 0.4rem 5vw;
+      display: flex; justify-content: flex-end; gap: 2rem;
+    }
+    .topbar a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .topbar a::before { content: '//'; color: var(--cyan-dim); margin-right: 0.1rem; }
+    .topbar a:hover { color: var(--cyan-dim); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 500;
+      background: #ffffff;
+      border-bottom: 2px solid rgba(0,200,255,0.35);
+      box-shadow: 0 2px 16px rgba(0,31,56,0.07);
+    }
+
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: stretch; justify-content: space-between;
+      padding: 0 5vw;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      color: var(--text-bright);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.3rem;
+      padding: 1rem 0;
+      letter-spacing: 0.06em;
+    }
+    .nav-logo .plus { color: var(--cyan-dim); }
+    .nav-logo .tag {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      border: 1px solid rgba(0,31,56,0.18);
+      padding: 0.1rem 0.35rem;
+      margin-left: 0.5rem;
+      letter-spacing: 0.1em;
+      align-self: center;
+    }
+
+    .nav-links { display: flex; list-style: none; align-items: stretch; }
+    .nav-links li { display: flex; }
+    .nav-links a {
+      display: flex; align-items: center;
+      padding: 0 1.2rem;
+      font-family: var(--body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-mid);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--text-bright); border-bottom-color: var(--cyan-dim); }
+    .nav-links .nav-cta a {
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-300));
+      color: #ffffff;
+      border: 1px solid rgba(0,200,255,0.3);
+      border-bottom: 1px solid rgba(0,200,255,0.3);
+      margin: 0.7rem 0 0.7rem 0.75rem;
+      padding: 0 1.4rem;
+      height: auto;
+      box-shadow: 0 2px 12px rgba(0,100,200,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .nav-links .nav-cta a:hover {
+      box-shadow: 0 4px 20px rgba(0,200,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: translateY(-1px);
+      border-bottom-color: rgba(0,200,255,0.3);
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: calc(100vh - 88px);
+      display: flex; align-items: center;
+      padding: 5rem 5vw;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #ffffff 0%, var(--surface) 100%);
+    }
+
+    /* Circuit board background */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Radial glow */
+    .hero-glow {
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,100,200,0.07) 0%, transparent 65%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,255,0.05) 0%, transparent 65%);
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: center;
+    }
+
+    .hero-sys-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cyan-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.6rem;
+      opacity: 0; animation: fadeUp 0.5s 0.1s forwards;
+    }
+    .hero-sys-label::before { content: '>_'; color: var(--cyan-dim); }
+
+    .hero-left h1 {
+      font-family: var(--cond);
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.5s 0.25s forwards;
+    }
+    .hero-left h1 .hl {
+      background: linear-gradient(90deg, var(--blue-400), var(--cyan-dim));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+      opacity: 0; animation: fadeUp 0.5s 0.4s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.5s 0.55s forwards;
+    }
+
+    .btn-primary {
+      font-family: var(--body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--blue-400) 0%, var(--blue-300) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(0,200,255,0.35);
+      box-shadow: 0 4px 20px rgba(0,100,200,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(0,200,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      font-family: var(--body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--text-mid);
+      text-decoration: none;
+      border: 1px solid rgba(0,31,56,0.2);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan-dim); color: var(--cyan-dim); }
+
+    /* Hero right: photo */
+    .hero-image {
+      border: 1px solid rgba(0,200,255,0.28);
+      box-shadow: 0 8px 40px rgba(0,31,56,0.12);
+      overflow: hidden;
+      opacity: 0; animation: fadeUp 0.5s 0.4s forwards;
+      position: relative;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-image::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(0,100,200,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider-strip {
+      background: linear-gradient(90deg, var(--blue-800), var(--blue-700), var(--blue-800));
+      border-top: 1px solid rgba(0,200,255,0.12);
+      border-bottom: 1px solid rgba(0,200,255,0.12);
+      padding: 1.5rem 5vw;
+    }
+    .divider-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; gap: 0;
+    }
+    .div-stat {
+      flex: 1; padding: 0 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .div-stat:first-child { padding-left: 0; }
+    .div-stat:last-child { border-right: none; }
+    .div-icon { font-size: 1.5rem; filter: grayscale(0.2); }
+    .div-val {
+      font-family: var(--cond);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--chrome);
+      display: block; line-height: 1;
+      text-shadow: 0 0 12px rgba(200,220,240,0.3);
+    }
+    .div-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.15rem; }
+
+    /* ─── SECTION SHARED ─── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cyan-dim);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .eyebrow::before { content: '//'; color: var(--cyan-dim); }
+
+    h2 {
+      font-family: var(--cond);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-bright);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub { font-size: 0.95rem; color: var(--text-mid); max-width: 520px; margin-bottom: 3rem; line-height: 1.7; }
+
+    /* ─── LEISTUNGEN ─── */
+    #leistungen {
+      padding: 6rem 5vw;
+      background: #ffffff;
+    }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,200,255,0.18); border: 1px solid rgba(0,200,255,0.18); }
+
+    .service-card {
+      background: #ffffff;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan-dim), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .service-card:hover { background: #f0f8ff; }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    /* Corner bracket decoration */
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 1rem; right: 1rem;
+      width: 20px; height: 20px;
+      border-right: 1px solid rgba(0,200,255,0.2);
+      border-bottom: 1px solid rgba(0,200,255,0.2);
+    }
+
+    .svc-img {
+      margin: -2.5rem -2.5rem 1.5rem;
+      height: 180px;
+      overflow: hidden;
+    }
+    .svc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .svc-img img { transform: scale(1.04); }
+
+    .svc-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--cyan-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .svc-num::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(0,200,255,0.25), transparent); }
+
+    .svc-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 8px rgba(0,200,255,0.3));
+    }
+
+    .service-card h3 {
+      font-family: var(--cond);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .service-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1.25rem; }
+
+    .svc-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .svc-list li {
+      font-size: 0.82rem; color: var(--text-mid);
+      display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.45;
+    }
+    .svc-list li::before { content: '›'; color: var(--cyan-dim); font-size: 1rem; line-height: 1.2; flex-shrink: 0; }
+
+    .svc-link {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cyan-dim);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: color 0.2s, gap 0.2s;
+      border-bottom: 1px solid rgba(0,200,255,0.2);
+      padding-bottom: 0.15rem;
+    }
+    .svc-link:hover { color: var(--blue-300); gap: 0.8rem; border-bottom-color: var(--blue-300); }
+
+    /* ─── ÜBER UNS ─── */
+    #ueber {
+      padding: 6rem 5vw;
+      background: var(--surface);
+      border-top: 1px solid rgba(0,200,255,0.12);
+      border-bottom: 1px solid rgba(0,200,255,0.12);
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: start; margin-top: 1rem; }
+
+    .about-text p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; }
+
+    .usp-list { list-style: none; margin-top: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .usp-list li {
+      font-size: 0.88rem; color: var(--text-mid);
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #ffffff;
+      border: 1px solid rgba(0,200,255,0.15);
+      border-left: 2px solid var(--cyan-dim);
+    }
+    .usp-list li strong { color: var(--text-bright); font-weight: 600; }
+
+    .team-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(0,200,255,0.18); margin-bottom: 1.5rem; }
+    .team-card {
+      background: #ffffff;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .team-card:hover { background: #f0f8ff; }
+    .team-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan-dim);
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.25);
+    }
+    .team-card h4 { font-family: var(--cond); font-weight: 600; font-size: 0.88rem; color: var(--text-bright); margin-bottom: 0.2rem; }
+    .team-card span { font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.08em; }
+
+    .insurance-row {
+      background: #ffffff;
+      border: 1px solid rgba(0,200,255,0.15);
+      padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 0.85rem;
+    }
+    .ins-icon { font-size: 1.4rem; }
+    .ins-tag { font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.08em; margin-bottom: 0.15rem; }
+    .ins-name { font-size: 0.85rem; color: var(--text-mid); font-weight: 500; }
+
+    /* ─── KONTAKT ─── */
+    #kontakt {
+      padding: 6rem 5vw;
+      background: #ffffff;
+    }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; margin-top: 1rem; }
+
+    .contact-info-box {
+      border: 1px solid rgba(0,200,255,0.2);
+      background: var(--surface);
+    }
+    .cib-header {
+      background: rgba(0,200,255,0.06);
+      border-bottom: 1px solid rgba(0,200,255,0.15);
+      padding: 0.85rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .cib-header::before { content: '>'; color: var(--cyan-dim); }
+    .cib-body { padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .ci-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .ci-icon {
+      width: 36px; height: 36px;
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; flex-shrink: 0;
+    }
+    .ci-label { font-family: var(--mono); font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+    .ci-val { font-size: 0.9rem; color: var(--text-bright); }
+    .ci-val a { color: var(--cyan-dim); text-decoration: none; transition: color 0.2s; }
+    .ci-val a:hover { color: var(--blue-300); }
+
+    /* Form */
+    .form-box {
+      border: 1px solid rgba(0,200,255,0.15);
+      background: var(--surface);
+      padding: 2.5rem;
+    }
+    .form-box h3 {
+      font-family: var(--cond);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 0.35rem;
+    }
+    .form-tagline { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 1.75rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .form-group input, .form-group textarea {
+      background: #ffffff;
+      border: 1px solid rgba(0,31,56,0.15);
+      color: var(--text-bright);
+      padding: 0.7rem 0.9rem;
+      font-family: var(--body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--cyan-dim);
+      background: rgba(0,200,255,0.02);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--blue-400) 0%, var(--blue-300) 100%);
+      color: #ffffff;
+      font-family: var(--body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 2rem;
+      border: 1px solid rgba(0,200,255,0.3);
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,100,200,0.2);
+      transition: box-shadow 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .btn-submit:hover { box-shadow: 0 6px 28px rgba(0,200,255,0.3); transform: translateY(-1px); }
+    .form-note { font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.04em; margin-top: 0.5rem; }
+    .form-success { display: none; color: #1a8a4a; background: rgba(26,138,74,0.06); border: 1px solid rgba(26,138,74,0.2); padding: 0.75rem 1rem; font-size: 0.85rem; margin-top: 0.5rem; font-family: var(--mono); font-size: 0.75rem; }
+    .form-error   { display: none; color: #c0392b; background: rgba(192,57,43,0.06); border: 1px solid rgba(192,57,43,0.2); padding: 0.75rem 1rem; font-size: 0.85rem; margin-top: 0.5rem; }
+
+    /* ─── FOOTER (stays dark) ─── */
+    footer {
+      background: var(--blue-900);
+      border-top: 1px solid rgba(0,200,255,0.15);
+    }
+    .footer-main {
+      max-width: 1200px; margin: 0 auto;
+      padding: 3rem 5vw 2rem;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+    }
+    .footer-logo {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      color: #e8f2fc;
+      text-decoration: none;
+      display: block; margin-bottom: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+    .footer-logo .plus { color: var(--cyan); }
+    .footer-desc { font-size: 0.82rem; color: #4a6380; line-height: 1.7; }
+    .footer-col h4 { font-family: var(--mono); font-size: 0.65rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; color: #4a6380; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li a { font-size: 0.84rem; color: var(--steel); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+    .footer-col ul li a::before { content: '›'; color: var(--cyan-dim); }
+    .footer-col ul li a:hover { color: #e8f2fc; }
+    .footer-col .addr { font-size: 0.84rem; color: var(--steel); line-height: 1.8; }
+    .footer-col .addr a { color: var(--cyan); text-decoration: none; display: block; }
+    .footer-col .addr a:hover { color: #e8f2fc; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 1.25rem 5vw;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .footer-copy { font-family: var(--mono); font-size: 0.65rem; color: #4a6380; letter-spacing: 0.06em; }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-family: var(--mono); font-size: 0.65rem; color: #4a6380; text-decoration: none; transition: color 0.2s; letter-spacing: 0.06em; }
+    .footer-legal a:hover { color: var(--cyan); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      .topbar { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; inset: 0; top: 56px;
+        background: #ffffff;
+        padding: 2rem 5vw; gap: 0; z-index: 400;
+        border-top: 2px solid rgba(0,200,255,0.3);
+        overflow-y: auto;
+      }
+      .nav-links.open li { border-bottom: 1px solid rgba(0,31,56,0.08); }
+      .nav-links.open a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
+      .nav-links.open .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
+
+      #hero { min-height: auto; padding: 4rem 5vw; }
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-image { display: none; }
+
+      .divider-inner { flex-wrap: wrap; }
+      .div-stat { flex: 1 1 45%; border: none; padding: 0.75rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="tel:+4966279190120">+49 6627 919020</a>
+  <a href="mailto:kontakt@k-s-com.de">kontakt@k-s-com.de</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">K<span class="plus">+</span>S GbR <span class="tag">IT</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber">Über uns</a></li>
+      <li class="nav-cta"><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-sys-label">K+S GbR // Nentershausen // IT-Services</div>
+      <h1>IT-Lösungen<br/>für <span class="hl">Privat &amp;<br/>Gewerbe</span></h1>
+      <p class="hero-desc">Ihr regionaler IT-Partner aus Nentershausen. Von der Hardware bis zum Netzwerk, von der Reparatur bis zur Virtualisierung – zuverlässig und ohne Umwege.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Jetzt anfragen</a>
+        <a href="#leistungen" class="btn-ghost">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="Bilder/c7a229cd6f9aaad5b642ddfd1c15a182bf32e9970839b8d57db19e4db514d2a8-1920w.jpeg" alt="IT-Lösungen für Privat und Gewerbe" />
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER STRIP -->
+<div class="divider-strip">
+  <div class="divider-inner">
+    <div class="div-stat"><div class="div-icon">🖥️</div><div><span class="div-val">Hardware</span><span class="div-label">Aufbau & Reparatur</span></div></div>
+    <div class="div-stat"><div class="div-icon">🌐</div><div><span class="div-val">Netzwerk</span><span class="div-label">DSL, LAN & WLAN</span></div></div>
+    <div class="div-stat"><div class="div-icon">🖧</div><div><span class="div-val">Virtualisierung</span><span class="div-label">Server & Infrastruktur</span></div></div>
+    <div class="div-stat"><div class="div-icon">🛡️</div><div><span class="div-val">Versichert</span><span class="div-label">Berufshaftpflicht</span></div></div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="section-wrap">
+    <div class="eyebrow">Leistungen</div>
+    <h2>Was wir für Sie tun</h2>
+    <p class="section-sub">Von der einfachen Reparatur bis zur komplexen Server-Infrastruktur – kompetent, regional, verlässlich.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="svc-img"><img src="Bilder/117468-1920w.jpeg" alt="PC & Hardware" /></div>
+        <div class="svc-num">SVC_01</div>
+        <h3>PC & Hardware</h3>
+        <p>Wir stellen Ihnen Ihren neuen PC, Notebook oder Server nach Ihren Wünschen, Anforderungen und Budget zusammen. Oft ist eine Aufrüstung die bessere Alternative.</p>
+        <ul class="svc-list">
+          <li>PC- und Notebook-Konfiguration</li>
+          <li>Hardware-Reparatur & Diagnose</li>
+          <li>Aufrüstung älterer Geräte</li>
+          <li>Server-Hardware & Aufbau</li>
+        </ul>
+        <a href="#kontakt" class="svc-link">Anfragen →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="svc-img"><img src="Bilder/989155112edd717422df79804a48bd527301f6c8ec8918e2625dac0fb717c2b0-e22286f9-5113a3a5-1920w.jpeg" alt="Internet & Netzwerk" /></div>
+        <div class="svc-num">SVC_02</div>
+        <h3>Internet & Netzwerk</h3>
+        <p>Wir unterstützen Sie bei Nutzung, Zugang und Sicherheit Ihres Internets. Für Zuhause wie für Ihr Unternehmen – DSL, LAN, WLAN und IT-Sicherheit.</p>
+        <ul class="svc-list">
+          <li>DSL-, LAN- & WLAN-Lösungen</li>
+          <li>Tarif-Beratung Internet & Telefonie</li>
+          <li>Datensicherheit & Schutz-Software</li>
+          <li>Netzwerk-Diagnose & Optimierung</li>
+        </ul>
+        <a href="#kontakt" class="svc-link">Anfragen →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="svc-num">SVC_03</div>
+        <span class="svc-icon">🖧</span>
+        <h3>Virtualisierung</h3>
+        <p>Effizientere IT-Infrastruktur durch Virtualisierung – nicht mehr für jeden Zweck ein extra Gerät. Fileserver, Mailserver, Firewall und mehr auf einer Plattform.</p>
+        <ul class="svc-list">
+          <li>Fileserver & Mailserver</li>
+          <li>Firewall-Virtualisierung</li>
+          <li>Nextcloud & weitere Dienste</li>
+          <li>Konzept, Einrichtung & Betrieb</li>
+        </ul>
+        <a href="#kontakt" class="svc-link">Anfragen →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section id="ueber">
+  <div class="section-wrap">
+    <div class="eyebrow">Über uns</div>
+    <h2>K+S GbR – Ihr IT-Team</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>K+S GbR ist ein regionaler IT-Dienstleister aus Nentershausen. Als erfahrenes Team aus zwei Partnern betreuen wir Privat- und Gewerbekunden in der Region mit zuverlässigem Service und ehrlicher Beratung.</p>
+        <p>Wir glauben daran, dass gute IT-Betreuung nicht kompliziert sein muss. Statt Fachjargon bieten wir klare Lösungen, die zu Ihnen und Ihrem Budget passen.</p>
+        <p>Ob Ihr alter PC noch eine Chance verdient, welcher Tarif wirklich passt oder wie Sie Ihre Infrastruktur effizienter gestalten – wir beraten Sie offen und direkt.</p>
+        <ul class="usp-list">
+          <li><strong>Regionale Betreuung</strong> – kurze Wege, schnelle Hilfe vor Ort</li>
+          <li><strong>Ehrliche Beratung</strong> – keine überteuerten Lösungen</li>
+          <li><strong>Versicherter Betrieb</strong> – Berufshaftpflicht über Inter AG</li>
+        </ul>
+      </div>
+      <div>
+        <div class="team-label">// Team</div>
+        <div class="team-grid">
+          <div class="team-card"><div class="team-avatar">MM</div><h4>Michael Müller</h4><span>Geschäftsführer</span></div>
+          <div class="team-card"><div class="team-avatar">AS</div><h4>Andreas Schmidt</h4><span>Geschäftsführer</span></div>
+        </div>
+        <div class="insurance-row">
+          <div class="ins-icon">🛡️</div>
+          <div>
+            <div class="ins-tag">Versicherter Betrieb</div>
+            <div class="ins-name">Inter Allgemeine Versicherung AG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="section-wrap">
+    <div class="eyebrow">Kontakt</div>
+    <h2>So erreichen Sie uns</h2>
+    <div class="contact-grid">
+
+      <div class="contact-info-box">
+        <div class="cib-header">CONTACT_INFO.cfg</div>
+        <div class="cib-body">
+          <div class="ci-item">
+            <div class="ci-icon">📞</div>
+            <div><div class="ci-label">Telefon</div><div class="ci-val"><a href="tel:+4966279190120">+49 6627 919020</a></div></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon">📠</div>
+            <div><div class="ci-label">Fax</div><div class="ci-val">+49 6627 919021</div></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon">✉️</div>
+            <div><div class="ci-label">E-Mail</div><div class="ci-val"><a href="mailto:kontakt@k-s-com.de">kontakt@k-s-com.de</a></div></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon">📍</div>
+            <div><div class="ci-label">Adresse</div><div class="ci-val">Kuchenbach 10<br/>36214 Nentershausen</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <h3>Ihre Nachricht an uns</h3>
+        <p class="form-tagline">Haben Sie Fragen? Wir melden uns zeitnah bei Ihnen.</p>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="name">Name *</label><input type="text" id="name" name="name" placeholder="Max Mustermann" required /></div>
+            <div class="form-group"><label for="email">E-Mail *</label><input type="email" id="email" name="email" placeholder="max@beispiel.de" required /></div>
+          </div>
+          <div class="form-group"><label for="phone">Telefon</label><input type="tel" id="phone" name="phone" placeholder="+49 ..." /></div>
+          <div class="form-group"><label for="message">Nachricht *</label><textarea id="message" name="message" placeholder="Wie können wir Ihnen helfen?" required></textarea></div>
+          <button type="submit" class="btn-submit">Nachricht senden</button>
+          <p class="form-note">* Pflichtfelder // Antwort i.d.R. innerhalb 24 Stunden</p>
+          <p class="form-success" id="formSuccess">// STATUS: Nachricht gesendet. Wir melden uns bald!</p>
+          <p class="form-error" id="formError">// ERROR: Senden fehlgeschlagen. Bitte direkt anrufen.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <a href="#" class="footer-logo">K<span class="plus">+</span>S GbR</a>
+      <p class="footer-desc">Regionaler IT-Dienstleister aus Nentershausen. PC & Hardware, Internet & Netzwerk, Virtualisierung – alles aus einer Hand.</p>
+    </div>
+    <div class="footer-col">
+      <h4>// Navigation</h4>
+      <ul>
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#ueber">Über uns</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Kontakt</h4>
+      <div class="addr">
+        Kuchenbach 10<br/>
+        36214 Nentershausen<br/><br/>
+        <a href="tel:+4966279190120">+49 6627 919020</a>
+        <a href="mailto:kontakt@k-s-com.de">kontakt@k-s-com.de</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 K+S GbR // Alle Rechte vorbehalten</div>
+    <div class="footer-legal">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 56, behavior: 'smooth' }); }
+    });
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) return;
+    const s = encodeURIComponent('Anfrage über Website – ' + name);
+    const b = encodeURIComponent('Name: ' + name + '\nE-Mail: ' + email + '\nTelefon: ' + phone + '\n\nNachricht:\n' + message);
+    window.location.href = 'mailto:kontakt@k-s-com.de?subject=' + s + '&body=' + b;
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.style.opacity='1'; el.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .team-card, .ci-item').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(14px)';
+    el.style.transition='opacity 0.4s, transform 0.4s';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
