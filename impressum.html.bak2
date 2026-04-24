@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impressum – K+S GbR</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-900: #050d1a;
+      --blue-800: #091525;
+      --blue-700: #0d1f38;
+      --blue-600: #0f2d52;
+      --blue-400: #1a5a96;
+      --blue-300: #2a7bc4;
+      --blue-200: #5ba0d8;
+      --blue-100: #c8dff5;
+
+      --steel-dark:  #8a9bb0;
+      --steel:       #aabccc;
+      --steel-light: #c8d6e2;
+      --chrome:      #dde8f0;
+
+      --cyan:        #00c8ff;
+      --cyan-dim:    #007fa8;
+
+      /* Text – light theme */
+      --text-bright: #0d1f38;
+      --text-mid:    #3a5270;
+      --text-dim:    #6a7f96;
+
+      --surface:     #f5f9fd;
+
+      --mono: 'Share Tech Mono', monospace;
+      --body: 'Barlow', sans-serif;
+      --cond: 'Barlow Condensed', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #ffffff;
+      color: var(--text-bright);
+      font-family: var(--body);
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid rgba(0,200,255,0.2);
+      padding: 0.4rem 5vw;
+      display: flex; justify-content: flex-end; gap: 2rem;
+    }
+    .topbar a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .topbar a::before { content: '//'; color: var(--cyan-dim); margin-right: 0.1rem; }
+    .topbar a:hover { color: var(--cyan-dim); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 500;
+      background: #ffffff;
+      border-bottom: 2px solid rgba(0,200,255,0.35);
+      box-shadow: 0 2px 16px rgba(0,31,56,0.07);
+    }
+
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: stretch; justify-content: space-between;
+      padding: 0 5vw;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      color: var(--text-bright);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.3rem;
+      padding: 1rem 0;
+      letter-spacing: 0.06em;
+    }
+    .nav-logo .plus { color: var(--cyan-dim); }
+    .nav-logo .tag {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      border: 1px solid rgba(0,31,56,0.18);
+      padding: 0.1rem 0.35rem;
+      margin-left: 0.5rem;
+      letter-spacing: 0.1em;
+      align-self: center;
+    }
+
+    .nav-links { display: flex; list-style: none; align-items: stretch; }
+    .nav-links li { display: flex; }
+    .nav-links a {
+      display: flex; align-items: center;
+      padding: 0 1.2rem;
+      font-family: var(--body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-mid);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-bright); border-bottom-color: var(--cyan-dim); }
+    .nav-links .nav-cta a {
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-300));
+      color: #ffffff;
+      border: 1px solid rgba(0,200,255,0.3);
+      border-bottom: 1px solid rgba(0,200,255,0.3);
+      margin: 0.7rem 0 0.7rem 0.75rem;
+      padding: 0 1.4rem;
+      height: auto;
+      box-shadow: 0 2px 12px rgba(0,100,200,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .nav-links .nav-cta a:hover {
+      box-shadow: 0 4px 20px rgba(0,200,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: translateY(-1px);
+      border-bottom-color: rgba(0,200,255,0.3);
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
+
+    /* ─── MAIN CONTENT ─── */
+    .page-wrap {
+      max-width: 800px; margin: 0 auto;
+      padding: 5rem 5vw 6rem;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cyan-dim);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .eyebrow::before { content: '//'; color: var(--cyan-dim); }
+
+    h1 {
+      font-family: var(--cond);
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text-bright);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 3rem;
+    }
+
+    .content-block {
+      border: 1px solid rgba(0,200,255,0.18);
+      background: var(--surface);
+      margin-bottom: 1.5rem;
+    }
+
+    .block-header {
+      background: rgba(0,200,255,0.06);
+      border-bottom: 1px solid rgba(0,200,255,0.15);
+      padding: 0.75rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cyan-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .block-header::before { content: '>_'; color: var(--cyan-dim); }
+
+    .block-body {
+      padding: 1.5rem 1.75rem;
+    }
+
+    .block-body p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+    .block-body p:last-child { margin-bottom: 0; }
+
+    .block-body a {
+      color: var(--cyan-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .block-body a:hover { color: var(--blue-300); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(0,200,255,0.1);
+      margin: 0.5rem 0;
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      margin-bottom: 2.5rem;
+    }
+    .back-link::before { content: '←'; color: var(--cyan-dim); }
+    .back-link:hover { color: var(--cyan-dim); }
+
+    /* ─── FOOTER (stays dark) ─── */
+    footer {
+      background: var(--blue-900);
+      border-top: 1px solid rgba(0,200,255,0.15);
+    }
+    .footer-main {
+      max-width: 1200px; margin: 0 auto;
+      padding: 3rem 5vw 2rem;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+    }
+    .footer-logo {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      color: #e8f2fc;
+      text-decoration: none;
+      display: block; margin-bottom: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+    .footer-logo .plus { color: var(--cyan); }
+    .footer-desc { font-size: 0.82rem; color: #4a6380; line-height: 1.7; }
+    .footer-col h4 { font-family: var(--mono); font-size: 0.65rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; color: #4a6380; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li a { font-size: 0.84rem; color: var(--steel); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+    .footer-col ul li a::before { content: '›'; color: var(--cyan-dim); }
+    .footer-col ul li a:hover { color: #e8f2fc; }
+    .footer-col .addr { font-size: 0.84rem; color: var(--steel); line-height: 1.8; }
+    .footer-col .addr a { color: var(--cyan); text-decoration: none; display: block; }
+    .footer-col .addr a:hover { color: #e8f2fc; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 1.25rem 5vw;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .footer-copy { font-family: var(--mono); font-size: 0.65rem; color: #4a6380; letter-spacing: 0.06em; }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-family: var(--mono); font-size: 0.65rem; color: #4a6380; text-decoration: none; transition: color 0.2s; letter-spacing: 0.06em; }
+    .footer-legal a:hover { color: var(--cyan); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      .topbar { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; inset: 0; top: 56px;
+        background: #ffffff;
+        padding: 2rem 5vw; gap: 0; z-index: 400;
+        border-top: 2px solid rgba(0,200,255,0.3);
+        overflow-y: auto;
+      }
+      .nav-links.open li { border-bottom: 1px solid rgba(0,31,56,0.08); }
+      .nav-links.open a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
+      .nav-links.open .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
+
+      .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="tel:+4966279190120">+49 6627 919020</a>
+  <a href="#" class="em-lnk"></a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">K<span class="plus">+</span>S GbR <span class="tag">IT</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#leistungen">Leistungen</a></li>
+      <li><a href="index.html#ueber">Über uns</a></li>
+      <li class="nav-cta"><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+  <a href="index.html" class="back-link">Zurück zur Startseite</a>
+
+  <div class="eyebrow">Rechtliches</div>
+  <h1>Impressum</h1>
+
+  <div class="content-block">
+    <div class="block-header">Angaben gemäß § 5 TMG</div>
+    <div class="block-body">
+      <p>K+S GbR<br />Kuchenbach 10<br />36214 Nentershausen</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-header">Vertreten durch</div>
+    <div class="block-body">
+      <p>Michael Müller<br />Thorsten Pliquett<br />Andreas Schmidt</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-header">Kontakt</div>
+    <div class="block-body">
+      <p>Telefon: +49 (0) 6627 919020<br />Telefax: +49 (0) 6627 919021<br />E-Mail: <a href="#" class="em-lnk"></a></p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-header">Umsatzsteuer-ID</div>
+    <div class="block-body">
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE220308350</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-header">Angaben zur Berufshaftpflichtversicherung</div>
+    <div class="block-body">
+      <p>Name und Sitz des Versicherers:<br />Inter Allgemeine Versicherung AG<br />Postfach 10 16 16<br />68016 Mannheim</p>
+      <p>Geltungsraum der Versicherung: Deutschland</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-header">EU-Streitschlichtung</div>
+    <div class="block-body">
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank">https://ec.europa.eu/consumers/odr/</a></p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-header">Verbraucherstreitbeilegung</div>
+    <div class="block-body">
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <a href="index.html" class="footer-logo">K<span class="plus">+</span>S GbR</a>
+      <p class="footer-desc">Regionaler IT-Dienstleister aus Nentershausen. PC & Hardware, Internet & Netzwerk, Virtualisierung – alles aus einer Hand.</p>
+    </div>
+    <div class="footer-col">
+      <h4>// Navigation</h4>
+      <ul>
+        <li><a href="index.html#leistungen">Leistungen</a></li>
+        <li><a href="index.html#ueber">Über uns</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Kontakt</h4>
+      <div class="addr">
+        Kuchenbach 10<br/>
+        36214 Nentershausen<br/><br/>
+        <a href="tel:+4966279190120">+49 6627 919020</a>
+        <a href="#" class="em-lnk"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 K+S GbR // Alle Rechte vorbehalten</div>
+    <div class="footer-legal">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    var _u = 'kontakt', _d = 'k-s-com.de';
+    var _em = _u + String.fromCharCode(64) + _d;
+    document.querySelectorAll('.em-lnk').forEach(function(a) {
+      a.href = 'mailto:' + _em;
+      a.textContent = _em;
+    });
+  })();
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
