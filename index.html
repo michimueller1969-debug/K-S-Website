@@ -149,6 +149,24 @@
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
 
+    /* ─── BANNER ─── */
+    .hero-banner {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,200,255,0.25);
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .hero-banner { height: 120px; }
+    }
+
     /* ─── HERO ─── */
     #hero {
       min-height: calc(100vh - 88px);
@@ -269,15 +287,12 @@
     }
     .btn-ghost:hover { border-color: var(--cyan-dim); color: var(--cyan-dim); }
 
-    /* Hero right: photo */
-    /* Hero right: spec panel – stays dark (terminal aesthetic) */
     .hero-panel {
       border: 1px solid rgba(0,200,255,0.28);
       background: linear-gradient(160deg, #0d1f38 0%, #091525 100%);
       box-shadow: 0 8px 40px rgba(0,31,56,0.18), 0 0 0 1px rgba(0,200,255,0.05);
       opacity: 0; animation: fadeUp 0.5s 0.4s forwards;
     }
-
     .panel-header {
       background: linear-gradient(90deg, rgba(0,200,255,0.12) 0%, transparent 100%);
       border-bottom: 1px solid rgba(0,200,255,0.15);
@@ -288,9 +303,7 @@
     .panel-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.12); }
     .panel-dots span:first-child { background: rgba(0,200,255,0.5); }
     .panel-title { font-family: var(--mono); font-size: 0.7rem; color: #4a6380; letter-spacing: 0.1em; margin-left: 0.25rem; }
-
     .panel-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0; }
-
     .panel-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.7rem 0;
@@ -301,7 +314,6 @@
     .panel-val { font-family: var(--mono); font-size: 0.78rem; color: var(--cyan); text-align: right; }
     .panel-val.ok { color: #4de88a; }
     .panel-val.mid { color: #c8d6e2; }
-
     .panel-bar-row { padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
     .panel-bar-label { font-family: var(--mono); font-size: 0.7rem; color: #4a6380; margin-bottom: 0.4rem; display: flex; justify-content: space-between; }
     .panel-bar-track { height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
@@ -700,8 +712,9 @@
       .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
       .hero-panel { display: none; }
 
-      .divider-inner { flex-wrap: wrap; }
-      .div-stat { flex: 1 1 45%; border: none; padding: 0.75rem; }
+      .divider-inner { flex-direction: column; }
+      .div-stat { flex: none; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 0.85rem 0; }
+      .div-stat:last-child { border-bottom: none; }
 
       .services-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -728,7 +741,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#leistungen">Leistungen</a></li>
       <li><a href="#ueber">Über uns</a></li>
-      <li><a href="glasfaser.html">Glasfaser</a></li>
+      <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
       <li class="nav-cta"><a href="#kontakt">Kontakt</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menü">
@@ -736,6 +749,11 @@
     </button>
   </div>
 </nav>
+
+<!-- BANNER -->
+<div class="hero-banner">
+  <img src="Bilder/terminal_breit.png" alt="IT-Terminal" id="bannerImg" />
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -944,7 +962,7 @@
       <ul>
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#ueber">Über uns</a></li>
-        <li><a href="glasfaser.html">Glasfaser</a></li>
+        <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a href="impressum.html">Impressum</a></li>
       </ul>
