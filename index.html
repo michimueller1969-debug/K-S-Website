@@ -149,10 +149,10 @@
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
 
-    /* ─── BANNER ─── */
+ /* ─── BANNER ─── */
 .hero-banner {
   width: 100%;
-  height: 270px;
+  height: 270px;             /* wird per JS auf Mobile reduziert */
   overflow: hidden;
   border-bottom: 1px solid rgba(0,200,255,0.25);
   position: relative;
@@ -162,9 +162,6 @@
   height: auto;
   display: block;
   will-change: transform;
-}
-@media (max-width: 900px) {
-  .hero-banner { height: 160px; }
 }
 
     /* ─── HERO ─── */
@@ -1059,6 +1056,42 @@
   update();
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
+  if (!img.complete) img.addEventListener('load', update);
+})();
+
+// Hero-Banner Parallax — Höhe passt sich an Viewport an
+(function() {
+  var container = document.querySelector('.hero-banner');
+  var img = container && container.querySelector('img');
+  if (!container || !img) return;
+
+  var DESKTOP_HEIGHT = 270;     // gewünschte Banner-Höhe auf großen Screens
+  var STRENGTH       = 1.5;     // Parallax-Geschwindigkeit (0 = aus, 2-3 = schnell)
+  var IMG_RATIO      = 1584 / 672;  // Bildverhältnis terminal_breit.png
+
+  function syncHeight() {
+    // auf schmalen Viewports max. 70% der Bildhöhe — sonst kein Parallax-Spielraum
+    var maxH = (window.innerWidth / IMG_RATIO) * 0.7;
+    container.style.height = Math.min(DESKTOP_HEIGHT, Math.round(maxH)) + 'px';
+  }
+
+  function update() {
+    var rect = container.getBoundingClientRect();
+    var containerH = rect.height;
+    var imgH = img.offsetHeight;
+    var extra = imgH - containerH;
+    if (extra <= 0) { img.style.transform = ''; return; }
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var bannerAbsTop = rect.top + scrollY;
+    var totalRange = Math.max(1, bannerAbsTop + containerH);
+    var progress = Math.max(0, Math.min(1, (scrollY / totalRange) * STRENGTH));
+    img.style.transform = 'translateY(' + (-extra * progress) + 'px)';
+  }
+
+  syncHeight();
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', function() { syncHeight(); update(); });
   if (!img.complete) img.addEventListener('load', update);
 })();
 </script>
