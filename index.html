@@ -150,22 +150,22 @@
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
 
     /* ─── BANNER ─── */
-    .hero-banner {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(0,200,255,0.25);
-    }
-    .hero-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    @media (max-width: 900px) {
-      .hero-banner { height: 120px; }
-    }
+.hero-banner {
+  width: 100%;
+  height: 270px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0,200,255,0.25);
+  position: relative;
+}
+.hero-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  will-change: transform;
+}
+@media (max-width: 900px) {
+  .hero-banner { height: 160px; }
+}
 
     /* ─── HERO ─── */
     #hero {
@@ -1037,6 +1037,30 @@
     el.style.transition='opacity 0.4s, transform 0.4s';
     obs.observe(el);
   });
+
+// Hero-Banner Parallax
+(function() {
+  var c = document.querySelector('.hero-banner');
+  var img = c && c.querySelector('img');
+  if (!c || !img) return;
+  var STRENGTH = 1.5;
+  function update() {
+    var rect = c.getBoundingClientRect();
+    var containerH = rect.height;
+    var imgH = img.offsetHeight;
+    var extra = imgH - containerH;
+    if (extra <= 0) { img.style.transform = ''; return; }
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var bannerAbsTop = rect.top + scrollY;
+    var totalRange = Math.max(1, bannerAbsTop + containerH);
+    var progress = Math.max(0, Math.min(1, (scrollY / totalRange) * STRENGTH));
+    img.style.transform = 'translateY(' + (-extra * progress) + 'px)';
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  if (!img.complete) img.addEventListener('load', update);
+})();
 </script>
 </body>
 </html>
