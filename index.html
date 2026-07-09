@@ -381,7 +381,7 @@
       background: #ffffff;
     }
 
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,200,255,0.18); border: 1px solid rgba(0,200,255,0.18); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(0,200,255,0.18); border: 1px solid rgba(0,200,255,0.18); }
 
     .service-card {
       background: #ffffff;
@@ -389,6 +389,8 @@
       position: relative;
       overflow: hidden;
       transition: background 0.3s;
+      display: flex;
+      flex-direction: column;
     }
     .service-card::before {
       content: '';
@@ -411,7 +413,7 @@
     }
 
     .svc-img {
-      height: 95px;
+      height: 150px;
       overflow: hidden;
       margin-bottom: 1.25rem;
       border: 1px solid rgba(0,200,255,0.15);
@@ -460,6 +462,8 @@
     .svc-list li::before { content: '›'; color: var(--cyan-dim); font-size: 1rem; line-height: 1.2; flex-shrink: 0; }
 
     .svc-link {
+      margin-top: auto;
+      align-self: flex-start;
       font-family: var(--mono);
       font-size: 0.72rem;
       color: var(--cyan-dim);
@@ -874,6 +878,24 @@
           <li>Konzept, Einrichtung & Betrieb</li>
         </ul>
         <a href="#kontakt" class="svc-link">Anfragen →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="svc-img"><img src="Bilder/datenrettung-festplatte.jpg" alt="Datenrettung" /></div>
+        <div class="svc-num">SVC_04</div>
+        <h3>Datenrettung</h3>
+        <p>Festplatte defekt, versehentlich formatiert oder SSD nicht mehr erkannt? Gemeinsam mit unserem Partner Datenphoenix retten wir Ihre Daten – kostenlose Erstdiagnose inklusive.</p>
+        <ul class="svc-list">
+          <li>Festplatten, SSDs & RAID-Systeme</li>
+          <li>USB-Sticks & Speicherkarten</li>
+          <li>Kostenlose Erstdiagnose</li>
+          <li>Abwicklung über zertifiziertes Labor</li>
+        </ul>
+        <div style="margin-bottom:1rem">
+          <img src="Bilder/datenphoenix-logo.svg" alt="Datenphoenix" style="height:22px;display:block;margin-bottom:0.25rem" />
+          <span style="font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase">Autorisierter Partner</span>
+        </div>
+        <a href="datenrettung.html" class="svc-link">Anfragen →</a>
       </div>
 
     </div>

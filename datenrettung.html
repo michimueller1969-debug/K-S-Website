@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Impressum – K+S GbR</title>
-  <meta name="robots" content="noindex" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Datenrettung – K+S GbR</title>
+  <meta name="description" content="Datenrettung für Festplatten, SSDs, USB-Sticks und Speicherkarten – K+S GbR Nentershausen, autorisierter Datenphoenix-Partner." />
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -28,7 +27,6 @@
       --cyan:        #00c8ff;
       --cyan-dim:    #007fa8;
 
-      /* Text – light theme */
       --text-bright: #0d1f38;
       --text-mid:    #3a5270;
       --text-dim:    #6a7f96;
@@ -77,13 +75,11 @@
       border-bottom: 2px solid rgba(0,200,255,0.35);
       box-shadow: 0 2px 16px rgba(0,31,56,0.07);
     }
-
     .nav-inner {
       max-width: 1200px; margin: 0 auto;
       display: flex; align-items: stretch; justify-content: space-between;
       padding: 0 5vw;
     }
-
     .nav-logo {
       font-family: var(--mono);
       font-size: 1.3rem;
@@ -103,7 +99,6 @@
       letter-spacing: 0.1em;
       align-self: center;
     }
-
     .nav-links { display: flex; list-style: none; align-items: stretch; }
     .nav-links li { display: flex; }
     .nav-links a {
@@ -136,16 +131,14 @@
       transform: translateY(-1px);
       border-bottom-color: rgba(0,200,255,0.3);
     }
-
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
 
     /* ─── MAIN CONTENT ─── */
     .page-wrap {
-      max-width: 800px; margin: 0 auto;
+      max-width: 1060px; margin: 0 auto;
       padding: 5rem 5vw 6rem;
     }
-
     .eyebrow {
       font-family: var(--mono);
       font-size: 0.7rem;
@@ -156,7 +149,6 @@
       margin-bottom: 0.6rem;
     }
     .eyebrow::before { content: '//'; color: var(--cyan-dim); }
-
     h1 {
       font-family: var(--cond);
       font-size: clamp(2.2rem, 4vw, 3rem);
@@ -164,53 +156,15 @@
       color: var(--text-bright);
       line-height: 1.1;
       letter-spacing: -0.01em;
-      margin-bottom: 3rem;
+      margin-bottom: 1rem;
     }
-
-    .content-block {
-      border: 1px solid rgba(0,200,255,0.18);
-      background: var(--surface);
-      margin-bottom: 1.5rem;
-    }
-
-    .block-header {
-      background: rgba(0,200,255,0.06);
-      border-bottom: 1px solid rgba(0,200,255,0.15);
-      padding: 0.75rem 1.5rem;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--cyan-dim);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .block-header::before { content: '>_'; color: var(--cyan-dim); }
-
-    .block-body {
-      padding: 1.5rem 1.75rem;
-    }
-
-    .block-body p {
-      font-size: 0.92rem;
+    .intro {
+      font-size: 1rem;
       color: var(--text-mid);
       line-height: 1.8;
-      margin-bottom: 0.5rem;
+      margin-bottom: 3rem;
+      max-width: 640px;
     }
-    .block-body p:last-child { margin-bottom: 0; }
-
-    .block-body a {
-      color: var(--cyan-dim);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .block-body a:hover { color: var(--blue-300); }
-
-    .divider {
-      border: none;
-      border-top: 1px solid rgba(0,200,255,0.1);
-      margin: 0.5rem 0;
-    }
-
     .back-link {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--mono);
@@ -224,6 +178,55 @@
     }
     .back-link::before { content: '←'; color: var(--cyan-dim); }
     .back-link:hover { color: var(--cyan-dim); }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--cyan-dim);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-label::before { content: '>_'; color: var(--cyan-dim); }
+
+    /* Partner-Hinweis */
+    .partner-note {
+      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.35rem;
+      margin-bottom: 2rem;
+    }
+    .partner-note img { height: 30px; width: auto; display: block; }
+    .partner-note span {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Formular-Rahmen + Consent */
+    .dr-frame {
+      border: 1px solid rgba(0,200,255,0.2);
+      background: var(--surface);
+      padding: 1rem;
+    }
+    .dr-frame iframe { width: 100%; max-width: 1024px; height: 1164px; border: none; display: block; }
+    .dr-consent {
+      border: 1px solid rgba(0,200,255,0.2);
+      background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.75rem; text-align: center; padding: 3rem 1.5rem;
+    }
+    .dr-consent p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; max-width: 380px; }
+    .dr-consent button {
+      font-family: var(--body); font-size: 0.82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      padding: 0.6rem 1.4rem;
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-300));
+      color: #fff; border: none; cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0,100,200,0.2);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .dr-consent button:hover { box-shadow: 0 4px 20px rgba(0,200,255,0.3); transform: translateY(-1px); }
 
     /* ─── FOOTER (stays dark) ─── */
     footer {
@@ -263,6 +266,22 @@
     .footer-legal { display: flex; gap: 1.5rem; }
     .footer-legal a { font-family: var(--mono); font-size: 0.65rem; color: #4a6380; text-decoration: none; transition: color 0.2s; letter-spacing: 0.06em; }
     .footer-legal a:hover { color: var(--cyan); }
+    .red-partner-badge {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: #ffffff; border-radius: 50px;
+      padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .red-partner-badge:hover { opacity: 0.8; }
+    .red-partner-badge .rp-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #e0003a;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .red-partner-badge .rp-icon svg { width: 18px; height: 18px; }
+    .red-partner-badge .rp-text { font-family: var(--body); font-size: 0.8rem; font-weight: 700; color: #111; line-height: 1.2; }
 
     /* ─── MOBILE ─── */
     @media (max-width: 900px) {
@@ -281,6 +300,7 @@
       .nav-links.open a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
       .nav-links.open .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
 
+      .dr-frame iframe { height: 1400px; }
       .footer-main { grid-template-columns: 1fr; gap: 2rem; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
@@ -301,6 +321,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html#leistungen">Leistungen</a></li>
       <li><a href="index.html#ueber">Über uns</a></li>
+      <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
       <li class="nav-cta"><a href="index.html#kontakt">Kontakt</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menü">
@@ -313,56 +334,21 @@
 <div class="page-wrap">
   <a href="index.html" class="back-link">Zurück zur Startseite</a>
 
-  <div class="eyebrow">Rechtliches</div>
-  <h1>Impressum</h1>
+  <div class="eyebrow">Leistungen</div>
+  <h1>Datenrettung</h1>
+  <p class="intro">Defekte Festplatte, SSD oder Speicherkarte? Beschreiben Sie Ihren Fall über das Anfrageformular unseres Partners Datenphoenix – Sie erhalten eine kostenlose Erstdiagnose und ein unverbindliches Angebot.</p>
 
-  <div class="content-block">
-    <div class="block-header">Angaben gemäß § 5 TMG</div>
-    <div class="block-body">
-      <p>K+S GbR<br />Kuchenbach 10<br />36214 Nentershausen</p>
-    </div>
+  <div class="partner-note">
+    <img src="Bilder/datenphoenix-logo.svg" alt="Datenphoenix" />
+    <span>Autorisierter Partner</span>
   </div>
 
-  <div class="content-block">
-    <div class="block-header">Vertreten durch</div>
-    <div class="block-body">
-      <p>Michael Müller<br />Thorsten Pliquett<br />Andreas Schmidt</p>
-    </div>
-  </div>
+  <div class="section-label">Anfrage stellen</div>
 
-  <div class="content-block">
-    <div class="block-header">Kontakt</div>
-    <div class="block-body">
-      <p>Telefon: +49 (0) 6627 919020<br />Telefax: +49 (0) 6627 919021<br />E-Mail: <a href="#" class="em-lnk"></a></p>
-    </div>
-  </div>
-
-  <div class="content-block">
-    <div class="block-header">Umsatzsteuer-ID</div>
-    <div class="block-body">
-      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE220308350</p>
-    </div>
-  </div>
-
-  <div class="content-block">
-    <div class="block-header">Angaben zur Berufshaftpflichtversicherung</div>
-    <div class="block-body">
-      <p>Name und Sitz des Versicherers:<br />Inter Allgemeine Versicherung AG<br />Postfach 10 16 16<br />68016 Mannheim</p>
-      <p>Geltungsraum der Versicherung: Deutschland</p>
-    </div>
-  </div>
-
-  <div class="content-block">
-    <div class="block-header">EU-Streitschlichtung</div>
-    <div class="block-body">
-      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank">https://ec.europa.eu/consumers/odr/</a></p>
-    </div>
-  </div>
-
-  <div class="content-block">
-    <div class="block-header">Verbraucherstreitbeilegung</div>
-    <div class="block-body">
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <div id="drContainer">
+    <div class="dr-consent" id="drConsent">
+      <p>Dieses Formular wird von Datenphoenix bereitgestellt. Beim Laden werden Daten an partner.datenphoenix.de übertragen.</p>
+      <button onclick="loadDrForm()">Formular laden</button>
     </div>
   </div>
 </div>
@@ -379,6 +365,7 @@
       <ul>
         <li><a href="index.html#leistungen">Leistungen</a></li>
         <li><a href="index.html#ueber">Über uns</a></li>
+        <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
         <li><a href="index.html#kontakt">Kontakt</a></li>
         <li><a href="impressum.html">Impressum</a></li>
       </ul>
@@ -395,6 +382,17 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-copy">© 2025 K+S GbR // Alle Rechte vorbehalten</div>
+    <a href="https://software-psychotherapie.de/" target="_blank" rel="noopener" class="red-partner-badge">
+      <span class="rp-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="10" y1="3" x2="8" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="16" y1="3" x2="14" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="3.5" y1="9" x2="20.5" y2="9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="3.5" y1="15" x2="20.5" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="rp-text">RED<br/>Partner</span>
+    </a>
     <div class="footer-legal">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -416,6 +414,30 @@
   const navLinks  = document.getElementById('navLinks');
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Datenphoenix-Formular: Click-to-Load (DSGVO) + Scroll-Fix
+  var DR_FORM_SRC = 'https://partner.datenphoenix.de/referral-form/embed?account=MGhSWjVEN3FpeGc5R0p4R3ZHUmJJUXMxSnhhcTBGNSt4MWVQdU1aRThDST0%3D&cost_center=DE9&lead_website=https%3A%2F%2Fwww.datenphoenix.de&color=%23007fa8&button_color=%231a5a96&label_color=%233a5270&input_border_color=%23c8d6e2&font_color=%230d1f38&background_color=%23f5f9fd&heading_font=Barlow&body_font=Barlow&button_font=Barlow';
+
+  function loadDrForm() {
+    var container = document.getElementById('drContainer');
+    var frameWrap = document.createElement('div');
+    frameWrap.className = 'dr-frame';
+    var iframe = document.createElement('iframe');
+    iframe.id = 'referralIframe';
+    iframe.src = DR_FORM_SRC;
+    iframe.title = 'Datenrettung Anfrageformular (Datenphoenix)';
+    // Das iframe zieht beim Laden den Fokus auf sich und scrollt die Seite
+    // nach unten — nach dem Laden wieder nach oben.
+    iframe.addEventListener('load', function() {
+      window.scrollTo(0, 0);
+      setTimeout(function() { window.scrollTo(0, 0); }, 100);
+    });
+    frameWrap.appendChild(iframe);
+    container.innerHTML = '';
+    container.appendChild(frameWrap);
+    localStorage.setItem('drFormConsent', '1');
+  }
+  if (localStorage.getItem('drFormConsent') === '1') { loadDrForm(); }
 </script>
 </body>
 </html>
