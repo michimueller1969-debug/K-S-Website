@@ -132,7 +132,11 @@
       border-bottom-color: rgba(0,200,255,0.3);
     }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); transition: transform 0.3s ease, opacity 0.2s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (prefers-reduced-motion: reduce) { .hamburger span, .nav-links, .nav-links li { transition: none !important; } }
 
     /* ─── MAIN CONTENT ─── */
     .page-wrap {
@@ -286,19 +290,28 @@
     /* ─── MOBILE ─── */
     @media (max-width: 900px) {
       .topbar { display: none; }
-      .nav-links { display: none; }
       .hamburger { display: flex; }
-      .nav-links.open {
+      .nav-inner .nav-links {
         display: flex; flex-direction: column;
         position: fixed; inset: 0; top: 56px;
         background: #ffffff;
         padding: 2rem 5vw; gap: 0; z-index: 400;
         border-top: 2px solid rgba(0,200,255,0.3);
         overflow-y: auto;
+        visibility: hidden; opacity: 0; transform: translateY(-12px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
       }
-      .nav-links.open li { border-bottom: 1px solid rgba(0,31,56,0.08); }
-      .nav-links.open a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
-      .nav-links.open .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
+      .nav-inner .nav-links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+      .nav-links li { opacity: 0; transform: translateX(-16px); transition: opacity 0.2s ease, transform 0.2s ease; }
+      .nav-links.open li { opacity: 1; transform: none; transition-duration: 0.3s; }
+      .nav-links.open li:nth-child(1) { transition-delay: 0.06s; }
+      .nav-links.open li:nth-child(2) { transition-delay: 0.11s; }
+      .nav-links.open li:nth-child(3) { transition-delay: 0.16s; }
+      .nav-links.open li:nth-child(4) { transition-delay: 0.21s; }
+      .nav-links.open li:nth-child(5) { transition-delay: 0.26s; }
+      .nav-inner .nav-links li { border-bottom: 1px solid rgba(0,31,56,0.08); }
+      .nav-inner .nav-links a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
+      .nav-inner .nav-links .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
 
       .dr-frame iframe { height: 1400px; }
       .footer-main { grid-template-columns: 1fr; gap: 2rem; }
@@ -319,12 +332,12 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">K<span class="plus">+</span>S GbR <span class="tag">IT</span></a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#unabhaengig">Open Source</a></li>
       <li><a href="index.html#leistungen">Leistungen</a></li>
       <li><a href="index.html#ueber">Über uns</a></li>
-      <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
       <li class="nav-cta"><a href="index.html#kontakt">Kontakt</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menü">
+    <button class="hamburger" id="hamburger" aria-label="Menü" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -363,9 +376,9 @@
     <div class="footer-col">
       <h4>// Navigation</h4>
       <ul>
+        <li><a href="index.html#unabhaengig">Open Source</a></li>
         <li><a href="index.html#leistungen">Leistungen</a></li>
         <li><a href="index.html#ueber">Über uns</a></li>
-        <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
         <li><a href="index.html#kontakt">Kontakt</a></li>
         <li><a href="impressum.html">Impressum</a></li>
       </ul>
@@ -412,8 +425,13 @@
 
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  const setMenu = open => {
+    navLinks.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  };
+  hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // Datenphoenix-Formular: Click-to-Load (DSGVO) + Scroll-Fix
   var DR_FORM_SRC = 'https://partner.datenphoenix.de/referral-form/embed?account=MGhSWjVEN3FpeGc5R0p4R3ZHUmJJUXMxSnhhcTBGNSt4MWVQdU1aRThDST0%3D&cost_center=DE9&lead_website=https%3A%2F%2Fwww.datenphoenix.de&color=%23007fa8&button_color=%231a5a96&label_color=%233a5270&input_border_color=%23c8d6e2&font_color=%230d1f38&background_color=%23f5f9fd&heading_font=Barlow&body_font=Barlow&button_font=Barlow';

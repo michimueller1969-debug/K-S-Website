@@ -6,7 +6,6 @@ Stand: 9. Juli 2026. Enthält die komplette Website, direkt hochladbar auf deine
 
 ```
 index.html            Startseite (inkl. neuer Datenrettung-Box, 2×2-Grid)
-glasfaser.html        Glasfaser Weißenhasel
 datenrettung.html     NEU — Datenrettung mit Datenphoenix-Formular
 impressum.html        Impressum
 datenschutz.html      Datenschutz (mit Datenphoenix-Formular-Absatz)

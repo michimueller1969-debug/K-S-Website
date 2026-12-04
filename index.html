@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>K+S GbR – IT-Lösungen, PC-Hardware & Netzwerk | Nentershausen</title>
-  <meta name="description" content="K+S GbR aus Nentershausen – Ihr regionaler Partner für PC & Hardware, Internet & Netzwerk sowie Virtualisierung. Individuelle IT-Lösungen für Privat und Gewerbe." />
+  <meta name="description" content="K+S GbR aus Nentershausen: PC & Hardware, Netzwerk, Virtualisierung mit Proxmox, eigene Cloud mit Nextcloud, Open Source und Datenrettung." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.k-s-com.de/" />
   <link rel="stylesheet" href="fonts/fonts.css" />
@@ -147,7 +147,11 @@
     }
 
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; margin: auto 0; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-mid); transition: transform 0.3s ease, opacity 0.2s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (prefers-reduced-motion: reduce) { .hamburger span, .nav-links, .nav-links li { transition: none !important; } }
 
  /* ─── BANNER ─── */
 .hero-banner {
@@ -412,6 +416,11 @@
       border-bottom: 1px solid rgba(0,200,255,0.2);
     }
 
+    .svc-tech { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem; }
+    .svc-tech a, .svc-tech span { display: flex; align-items: center; gap: 0.45rem; font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+    .svc-tech a:hover { color: var(--cyan-dim); }
+    .svc-tech img { width: 26px; height: 26px; }
+
     .svc-img {
       height: 150px;
       overflow: hidden;
@@ -476,6 +485,22 @@
       padding-bottom: 0.15rem;
     }
     .svc-link:hover { color: var(--blue-300); gap: 0.8rem; border-bottom-color: var(--blue-300); }
+
+    /* ─── UNABHÄNGIGKEIT ─── */
+    #unabhaengig {
+      padding: 5rem 5vw;
+      background: linear-gradient(135deg, var(--blue-800), var(--blue-700));
+    }
+    #unabhaengig .eyebrow, #unabhaengig .eyebrow::before { color: var(--cyan); }
+    #unabhaengig h2 { color: #ffffff; }
+    #unabhaengig p { font-size: 0.98rem; color: #c8d6e2; max-width: 760px; line-height: 1.8; margin-top: 1rem; }
+
+    .indep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .indep-item { padding: 1.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(0,200,255,0.18); border-top: 2px solid var(--cyan); }
+    .indep-item h3 { font-family: var(--cond); font-size: 1.3rem; font-weight: 700; color: #ffffff; }
+    #unabhaengig .indep-item p { font-size: 0.88rem; margin-top: 0.5rem; }
+    .indep-cta { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    #unabhaengig .indep-cta p { margin-top: 0; }
 
     /* ─── ÜBER UNS ─── */
     #ueber {
@@ -711,19 +736,28 @@
     /* ─── MOBILE ─── */
     @media (max-width: 900px) {
       .topbar { display: none; }
-      .nav-links { display: none; }
       .hamburger { display: flex; }
-      .nav-links.open {
+      .nav-inner .nav-links {
         display: flex; flex-direction: column;
         position: fixed; inset: 0; top: 56px;
         background: #ffffff;
         padding: 2rem 5vw; gap: 0; z-index: 400;
         border-top: 2px solid rgba(0,200,255,0.3);
         overflow-y: auto;
+        visibility: hidden; opacity: 0; transform: translateY(-12px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
       }
-      .nav-links.open li { border-bottom: 1px solid rgba(0,31,56,0.08); }
-      .nav-links.open a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
-      .nav-links.open .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
+      .nav-inner .nav-links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+      .nav-links li { opacity: 0; transform: translateX(-16px); transition: opacity 0.2s ease, transform 0.2s ease; }
+      .nav-links.open li { opacity: 1; transform: none; transition-duration: 0.3s; }
+      .nav-links.open li:nth-child(1) { transition-delay: 0.06s; }
+      .nav-links.open li:nth-child(2) { transition-delay: 0.11s; }
+      .nav-links.open li:nth-child(3) { transition-delay: 0.16s; }
+      .nav-links.open li:nth-child(4) { transition-delay: 0.21s; }
+      .nav-links.open li:nth-child(5) { transition-delay: 0.26s; }
+      .nav-inner .nav-links li { border-bottom: 1px solid rgba(0,31,56,0.08); }
+      .nav-inner .nav-links a { padding: 1rem 0; color: var(--text-mid); border: none; font-size: 1rem; }
+      .nav-inner .nav-links .nav-cta a { background: none; color: var(--cyan-dim); padding: 1rem 0; margin: 0; border: none; box-shadow: none; }
 
       #hero { min-height: auto; padding: 4rem 5vw; }
       .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
@@ -734,6 +768,9 @@
       .div-stat:last-child { border-bottom: none; }
 
       .services-grid { grid-template-columns: 1fr; }
+      .svc-tech { gap: 1rem; }
+      .usp-list li { display: block; }
+      .indep-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .team-grid { grid-template-columns: 1fr 1fr; }
       .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -756,12 +793,12 @@
   <div class="nav-inner">
     <a href="#" class="nav-logo">K<span class="plus">+</span>S GbR <span class="tag">IT</span></a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#unabhaengig">Open Source</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
       <li><a href="#ueber">Über uns</a></li>
-      <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
       <li class="nav-cta"><a href="#kontakt">Kontakt</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menü">
+    <button class="hamburger" id="hamburger" aria-label="Menü" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -821,14 +858,32 @@
   </div>
 </section>
 
-<!-- DIVIDER STRIP -->
-<div class="divider-strip">
-  <div class="divider-inner">
-    <div class="div-stat"><div class="div-icon">🖥️</div><div><span class="div-val">Hardware</span><span class="div-label">Aufbau & Reparatur</span></div></div>
-    <div class="div-stat"><div class="div-icon">🌐</div><div><span class="div-val">Netzwerk</span><span class="div-label">DSL, LAN & WLAN</span></div></div>
-    <div class="div-stat"><div class="div-icon">🖧</div><div><span class="div-val">Virtualisierung</span><span class="div-label">Server & Infrastruktur</span></div></div>
+<!-- UNABHÄNGIGKEIT -->
+<section id="unabhaengig">
+  <div class="section-wrap">
+    <div class="eyebrow">Digitale Unabhängigkeit</div>
+    <h2>Unabhängig in die Zukunft</h2>
+    <p>Ihre Daten, Ihre Regeln: Viele sind heute fest an die großen Tech-Konzerne gebunden, mit steigenden Abo-Preisen und wenig Kontrolle darüber, was mit ihren Daten geschieht. Wir zeigen Ihnen Wege, diese Abhängigkeit Schritt für Schritt zu verringern oder ganz hinter sich zu lassen, zum Beispiel mit einer eigenen Cloud und freier Open-Source-Software. Wie weit Sie gehen, entscheiden Sie.</p>
+    <div class="indep-grid">
+      <div class="indep-item">
+        <h3>Eigene Cloud</h3>
+        <p>Dateien, Kalender und Kontakte mit Nextcloud selbst verwalten, statt sie bei großen Anbietern abzulegen.</p>
+      </div>
+      <div class="indep-item">
+        <h3>Eigene Server</h3>
+        <p>Mit Proxmox laufen Ihre Dienste auf Ihrer eigenen Hardware, offen, flexibel und ohne Bindung an einen Konzern.</p>
+      </div>
+      <div class="indep-item">
+        <h3>Linux statt Neukauf</h3>
+        <p>Viele ältere PCs und Notebooks laufen mit Linux wieder flott und müssen nicht ersetzt werden.</p>
+      </div>
+    </div>
+    <div class="indep-cta">
+      <p>Sie möchten wissen, was bei Ihnen möglich ist? Wir beraten Sie offen und ehrlich.</p>
+      <a href="#kontakt" class="btn-primary">Beratung anfragen →</a>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- LEISTUNGEN -->
 <section id="leistungen">
@@ -877,6 +932,11 @@
           <li>Nextcloud & weitere Dienste</li>
           <li>Konzept, Einrichtung & Betrieb</li>
         </ul>
+        <div class="svc-tech">
+          <a href="https://www.proxmox.com/de/" target="_blank" rel="noopener"><img src="Bilder/logo-proxmox.svg" alt="" />Proxmox</a>
+          <span><img src="Bilder/logo-openzfs.svg" alt="" />ZFS</span>
+          <a href="https://nextcloud.com/de/" target="_blank" rel="noopener"><img src="Bilder/logo-nextcloud.svg" alt="" />Nextcloud</a>
+        </div>
         <a href="#kontakt" class="svc-link">Anfragen →</a>
       </div>
 
@@ -901,6 +961,15 @@
     </div>
   </div>
 </section>
+
+<!-- DIVIDER STRIP -->
+<div class="divider-strip">
+  <div class="divider-inner">
+    <div class="div-stat"><div class="div-icon">🖥️</div><div><span class="div-val">Hardware</span><span class="div-label">Aufbau & Reparatur</span></div></div>
+    <div class="div-stat"><div class="div-icon">🌐</div><div><span class="div-val">Netzwerk</span><span class="div-label">DSL, LAN & WLAN</span></div></div>
+    <div class="div-stat"><div class="div-icon">🖧</div><div><span class="div-val">Virtualisierung</span><span class="div-label">Server & Infrastruktur</span></div></div>
+  </div>
+</div>
 
 <!-- ÜBER UNS -->
 <section id="ueber">
@@ -989,9 +1058,9 @@
     <div class="footer-col">
       <h4>// Navigation</h4>
       <ul>
+        <li><a href="#unabhaengig">Open Source</a></li>
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#ueber">Über uns</a></li>
-        <li><a href="glasfaser.html">Glasfaser Weißenhasel</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a href="impressum.html">Impressum</a></li>
       </ul>
@@ -1029,8 +1098,13 @@
 <script>
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  const setMenu = open => {
+    navLinks.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  };
+  hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
